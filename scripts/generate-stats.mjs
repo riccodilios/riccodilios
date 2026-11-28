@@ -435,14 +435,13 @@ function languagesSvg(stats) {
 }
 
 function donut(cx, cy, r, pct, color) {
+  // Static ring — GitHub README <img> cannot start SMIL on scroll (no JS).
   const c = 2 * Math.PI * r;
   const dash = (pct / 100) * c;
   return `
     <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1e293b" stroke-width="8"/>
     <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="8"
-      stroke-linecap="round" stroke-dasharray="${dash} ${c}" transform="rotate(-90 ${cx} ${cy})">
-      <animate attributeName="stroke-dasharray" from="0 ${c}" to="${dash} ${c}" dur="1.1s" fill="freeze"/>
-    </circle>
+      stroke-linecap="round" stroke-dasharray="${dash} ${c}" transform="rotate(-90 ${cx} ${cy})"/>
     <text x="${cx}" y="${cy + 5}" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">${pct}%</text>`;
 }
 
