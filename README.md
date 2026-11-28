@@ -32,12 +32,21 @@
   <img src="./assets/stats/section-brightest.svg" alt="Brightest stars" width="900" />
 </p>
 
+<!-- 2×2 project cards -->
 <p align="center">
   <a href="https://github.com/riccodilios/gearvo">
     <img src="./assets/stats/project-gearvo.svg" alt="gearvo" width="440" />
   </a>&nbsp;&nbsp;
   <a href="https://github.com/riccodilios/capsule">
     <img src="./assets/stats/project-capsule.svg" alt="capsule" width="440" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://github.com/riccodilios/rakan-portfolio">
+    <img src="./assets/stats/project-rakan-portfolio.svg" alt="rakan-portfolio" width="440" />
+  </a>&nbsp;&nbsp;
+  <a href="https://github.com/riccodilios/riccodilios">
+    <img src="./assets/stats/project-riccodilios.svg" alt="riccodilios" width="440" />
   </a>
 </p>
 

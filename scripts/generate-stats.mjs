@@ -260,79 +260,89 @@ function shell(w, h, inner, aria) {
 
 function galaxySvg(stats) {
   const arms = stats.languages.slice(0, 4);
-  const cx = 620;
-  const cy = 215;
-  const dustColors = ["#e2e8f0", "#93c5fd", "#c4b5fd", "#fde68a", "#67e8f9", "#f9a8d4", "#a5b4fc", "#7dd3fc", "#fda4af"];
-  const planetColors = ["#3b82f6", "#eab308", "#a78bfa", "#38bdf8", "#f472b6", "#34d399", "#f97316", "#818cf8", "#22d3ee"];
+  const cx = 640;
+  const cy = 210;
+  const flatten = 0.52;
+  const armColors = arms.length
+    ? arms.map((a) => a.color)
+    : ["#3b82f6", "#eab308", "#a78bfa", "#38bdf8"];
 
-  // Soft dust / background field — irregular spiral spacing, varied sizes & twinkle
-  const dustLayers = [
-    { count: 70, speed: 140, reverse: false, scale: 1.0 },
-    { count: 55, speed: 95, reverse: true, scale: 0.82 },
-    { count: 40, speed: 62, reverse: false, scale: 0.64 },
-  ].map((layer, li) => {
-    const dots = Array.from({ length: layer.count }, (_, i) => {
-      const seed = (i * 37 + li * 91) % 97;
-      const turns = 2.4 + (seed % 7) * 0.18;
-      const a = (i / layer.count) * Math.PI * 2 * turns + seed * 0.07;
-      const r = 22 + i * (1.1 + (seed % 5) * 0.12) + (seed % 9);
-      const x = cx + Math.cos(a) * r * (0.88 + (seed % 4) * 0.04) * layer.scale;
-      const y = cy + Math.sin(a) * r * (0.52 + (seed % 5) * 0.03) * layer.scale;
-      const s = 0.45 + (seed % 8) * 0.28 + (i % 11 === 0 ? 1.1 : 0);
-      const color = dustColors[(i + li * 3) % dustColors.length];
-      const op0 = 0.15 + (seed % 6) * 0.08;
-      const op1 = Math.min(0.95, op0 + 0.35 + (seed % 4) * 0.08);
-      const dur = (1.8 + (seed % 10) * 0.37).toFixed(2);
-      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(2)}" fill="${color}" opacity="${op0.toFixed(2)}">
-        <animate attributeName="opacity" values="${op0.toFixed(2)};${op1.toFixed(2)};${op0.toFixed(2)}" dur="${dur}s" begin="${(seed % 17) * 0.11}s" repeatCount="indefinite"/>
-        <animate attributeName="r" values="${s.toFixed(2)};${(s * 1.35).toFixed(2)};${s.toFixed(2)}" dur="${(dur * 1.3).toFixed(2)}s" begin="${(seed % 13) * 0.09}s" repeatCount="indefinite"/>
-      </circle>`;
-    }).join("");
-    const from = layer.reverse ? 360 : 0;
-    const to = layer.reverse ? 0 : 360;
-    return `<g>
-      <animateTransform attributeName="transform" type="rotate" from="${from} ${cx} ${cy}" to="${to} ${cx} ${cy}" dur="${layer.speed}s" repeatCount="indefinite"/>
-      ${dots}
-    </g>`;
+  // Faint starfield across the whole card
+  const backdrop = Array.from({ length: 160 }, (_, i) => {
+    const seed = (i * 47) % 89;
+    const x = 12 + ((i * 53) % 876);
+    const y = 12 + ((i * 31 + seed) % 406);
+    const s = 0.35 + (seed % 5) * 0.22;
+    const op = 0.12 + (seed % 6) * 0.06;
+    return `<circle cx="${x}" cy="${y}" r="${s.toFixed(2)}" fill="#e2e8f0" opacity="${op.toFixed(2)}">
+      <animate attributeName="opacity" values="${op.toFixed(2)};${Math.min(0.55, op + 0.25).toFixed(2)};${op.toFixed(2)}" dur="${(2.4 + (seed % 8) * 0.4).toFixed(1)}s" begin="${(seed % 11) * 0.15}s" repeatCount="indefinite"/>
+    </circle>`;
   }).join("");
 
-  // Faint orbital rings
-  const rings = [70, 105, 140, 175, 210]
+  // Logarithmic spiral arms (fixed formation — no full spin)
+  const spiralDots = [0, 1, 2].flatMap((arm) => {
+    const color = armColors[arm % armColors.length];
+    return Array.from({ length: 95 }, (_, i) => {
+      const t = i / 94;
+      const angle = arm * ((Math.PI * 2) / 3) + t * Math.PI * 2.35;
+      const radius = 18 + t * 195;
+      const jitter = ((i * 13 + arm * 17) % 7) - 3;
+      const x = cx + Math.cos(angle) * (radius + jitter);
+      const y = cy + Math.sin(angle) * (radius * flatten + jitter * 0.4);
+      const s = 0.7 + (i % 9 === 0 ? 1.6 : 0) + (i % 5) * 0.18;
+      const op = 0.25 + (1 - t) * 0.45 + (i % 4) * 0.05;
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(2)}" fill="${color}" opacity="${Math.min(0.95, op).toFixed(2)}">
+        <animate attributeName="opacity" values="${(op * 0.7).toFixed(2)};${Math.min(1, op + 0.2).toFixed(2)};${(op * 0.7).toFixed(2)}" dur="${(3 + (i % 6) * 0.45).toFixed(1)}s" begin="${(i % 9) * 0.12}s" repeatCount="indefinite"/>
+      </circle>`;
+    });
+  }).join("");
+
+  // Soft nebula haze along arms
+  const haze = [0, 1, 2]
+    .map((arm) => {
+      const color = armColors[arm % armColors.length];
+      const angle = arm * ((Math.PI * 2) / 3) + 1.2;
+      const radius = 110;
+      const x = cx + Math.cos(angle) * radius;
+      const y = cy + Math.sin(angle) * radius * flatten;
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="48" fill="${color}" opacity="0.08" filter="url(#glow)"/>`;
+    })
+    .join("");
+
+  const rings = [55, 95, 140, 185]
     .map(
       (r, i) =>
-        `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${(r * 0.58).toFixed(1)}" fill="none" stroke="#334155" stroke-opacity="${0.18 - i * 0.02}" stroke-dasharray="${4 + i} ${6 + i}"/>`,
+        `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${(r * flatten).toFixed(1)}" fill="none" stroke="#475569" stroke-opacity="${0.16 - i * 0.02}" stroke-dasharray="${3 + i} ${5 + i}"/>`,
     )
     .join("");
 
-  // Every repository as an orbiting planet (private = unlabeled)
+  // Repos stay anchored on the spiral — gentle bob only (labels stay upright)
   const repos = [...stats.allRepos].sort((a, b) => b.commits - a.commits);
   const planets = repos
     .map((r, i) => {
-      const lane = 68 + (i % 5) * 34 + (i % 3) * 6;
-      const start = (i / Math.max(repos.length, 1)) * 360;
-      const dur = 28 + (i % 7) * 9 + (i % 5) * 3; // varied orbital periods
-      const reverse = i % 3 === 0;
-      const from = reverse ? start + 360 : start;
-      const to = reverse ? start : start + 360;
-      const body = 3.2 + Math.min(6, Math.sqrt(r.commits || 1) * 0.45) + (r.isPrivate ? 0 : 1.2);
-      const color =
-        r.primaryLanguage?.color ||
-        planetColors[i % planetColors.length] ||
-        "#60a5fa";
-      const glowR = body * 1.8;
+      const arm = i % 3;
+      const t = 0.22 + (Math.floor(i / 3) / Math.max(Math.ceil(repos.length / 3), 1)) * 0.7;
+      const angle = arm * ((Math.PI * 2) / 3) + t * Math.PI * 2.1 + 0.15;
+      const radius = 40 + t * 170;
+      const x = cx + Math.cos(angle) * radius;
+      const y = cy + Math.sin(angle) * radius * flatten;
+      const body = r.isPrivate
+        ? 2.6 + Math.min(4, Math.sqrt(r.commits || 1) * 0.28)
+        : 4.2 + Math.min(5, Math.sqrt(r.commits || 1) * 0.35);
+      const color = r.primaryLanguage?.color || armColors[arm % armColors.length];
+      const bob = 2.2 + (i % 5) * 0.55;
+      const dur = 3.6 + (i % 7) * 0.55;
       const label = r.isPrivate
         ? ""
-        : `<text x="${(lane + body + 6).toFixed(1)}" y="4" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">★ ${r.stargazerCount}  ${esc(r.name)}</text>`;
-      return `<g>
-        <animateTransform attributeName="transform" type="rotate" from="${from} ${cx} ${cy}" to="${to} ${cx} ${cy}" dur="${dur}s" repeatCount="indefinite"/>
-        <g transform="translate(${cx}, ${cy})">
-          <circle cx="${lane}" cy="0" r="${glowR.toFixed(1)}" fill="${color}" opacity="0.16" filter="url(#glow)"/>
-          <circle cx="${lane}" cy="0" r="${body.toFixed(1)}" fill="${color}" stroke="#0b1220" stroke-width="0.8">
-            <animate attributeName="opacity" values="0.75;1;0.8;1;0.75" dur="${(3.2 + (i % 6) * 0.5).toFixed(1)}s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="${(lane - body * 0.35).toFixed(1)}" cy="${(-body * 0.3).toFixed(1)}" r="${Math.max(0.8, body * 0.22).toFixed(1)}" fill="#fff" opacity="0.35"/>
-          ${label}
-        </g>
+        : `<text x="${(body + 8).toFixed(1)}" y="4" fill="#f1f5f9" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">★ ${r.stargazerCount}  ${esc(r.name)}</text>`;
+      return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
+        <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 ${(-bob).toFixed(1)}; ${(bob * 0.35).toFixed(1)} ${(bob * 0.4).toFixed(1)}; 0 0" dur="${dur.toFixed(1)}s" begin="${(i % 8) * 0.2}s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="${(body * 2.1).toFixed(1)}" fill="${color}" opacity="0.18" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="${body.toFixed(1)}" fill="${color}" stroke="#0b1220" stroke-width="0.7">
+          <animate attributeName="opacity" values="0.8;1;0.85;1;0.8" dur="${(4 + (i % 5) * 0.4).toFixed(1)}s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="${(-body * 0.3).toFixed(1)}" cy="${(-body * 0.28).toFixed(1)}" r="${Math.max(0.7, body * 0.2).toFixed(1)}" fill="#fff" opacity="0.35"/>
+        ${label}
       </g>`;
     })
     .join("");
@@ -340,30 +350,31 @@ function galaxySvg(stats) {
   const armLegend = arms
     .map(
       (l, i) => `
-      <circle cx="36" cy="${300 + i * 26}" r="4" fill="${l.color}"/>
-      <text x="50" y="${304 + i * 26}" fill="#cbd5e1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">${esc(l.name)}</text>
-      <text x="160" y="${304 + i * 26}" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">${l.pct}%</text>`,
+      <circle cx="36" cy="${292 + i * 26}" r="4" fill="${l.color}"/>
+      <text x="50" y="${296 + i * 26}" fill="#cbd5e1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">${esc(l.name)}</text>
+      <text x="160" y="${296 + i * 26}" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">${l.pct}%</text>`,
     )
     .join("");
 
   const inner = `
+  ${backdrop}
   <text x="36" y="42" fill="#60a5fa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="2">REPO GALAXY</text>
   <text x="36" y="78" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="700">@${esc(stats.login)}</text>
   <text x="36" y="108" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">${stats.stars} stars · ${stats.totalRepos} repositories</text>
-  <text x="36" y="132" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Every repo orbits · private bodies stay unnamed</text>
+  <text x="36" y="132" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Spiral formation · repos hold station and drift</text>
 
-  <text x="36" y="278" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.5">ARMS</text>
+  <text x="36" y="268" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.5">ARMS</text>
   ${armLegend}
 
+  ${haze}
   ${rings}
-  ${dustLayers}
+  ${spiralDots}
   ${planets}
 
-  <circle cx="${cx}" cy="${cy}" r="14" fill="#93c5fd" filter="url(#glow)" opacity="0.9">
-    <animate attributeName="r" values="11;16;12;15;11" dur="7.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.7;1;0.85;1;0.7" dur="5.5s" repeatCount="indefinite"/>
+  <circle cx="${cx}" cy="${cy}" r="13" fill="#bfdbfe" filter="url(#glow)" opacity="0.95">
+    <animate attributeName="r" values="11;14;12;13;11" dur="6.5s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="${cx}" cy="${cy}" r="5" fill="#eff6ff"/>`;
+  <circle cx="${cx}" cy="${cy}" r="4.5" fill="#f8fafc"/>`;
 
   return shell(900, 430, inner, "Animated repository galaxy");
 }
@@ -516,8 +527,8 @@ function linkButtonSvg(label) {
   );
 }
 
-/** Highest-signal public product repos for Brightest stars (exactly two, side-by-side). */
-const BRIGHTEST = ["gearvo", "capsule"];
+/** Highest-signal public repos for Brightest stars — 2×2 grid. */
+const BRIGHTEST = ["gearvo", "capsule", "rakan-portfolio", "riccodilios"];
 
 const data = await ghGraphql(QUERY, { login: LOGIN });
 const stats = aggregate(data.user);
