@@ -32,44 +32,44 @@
   <rect width="900" height="360" rx="20" fill="url(#nebula)"/>
   <rect x="1.2" y="1.2" width="897.6" height="357.6" rx="18.5" fill="none" stroke="url(#stroke)" stroke-width="1.4"/>
   
-  <text x="36" y="42" fill="#60a5fa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="2">ELEMENTS</text>
-  <text x="36" y="74" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">Language stack</text>
-  <text x="36" y="98" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Repository-weighted · public + private</text>
+  <text x="36" y="40" fill="#60a5fa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="2">ELEMENTS</text>
+  <text x="36" y="70" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">Language stack</text>
+  <text x="36" y="96" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Repository-weighted across public and private repos</text>
   
-      <text x="36" y="110" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">TypeScript</text>
-      <text x="150" y="110" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">86%</text>
-      <rect x="210" y="98" width="640" height="14" rx="7" fill="#111827"/>
-      <rect x="210" y="98" width="640" height="14" rx="7" fill="#3b82f6">
+      <text x="36" y="128" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">TypeScript</text>
+      <text x="200" y="128" text-anchor="end" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">86%</text>
+      <rect x="220" y="118" width="640" height="12" rx="6" fill="#111827"/>
+      <rect x="220" y="118" width="640" height="12" rx="6" fill="#3b82f6">
         <animate attributeName="width" from="0" to="640" dur="0.7s" fill="freeze"/>
       </rect>
-      <text x="36" y="148" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">PLpgSQL</text>
-      <text x="150" y="148" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">5.3%</text>
-      <rect x="210" y="136" width="640" height="14" rx="7" fill="#111827"/>
-      <rect x="210" y="136" width="39" height="14" rx="7" fill="#818cf8">
+      <text x="36" y="164" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">PLpgSQL</text>
+      <text x="200" y="164" text-anchor="end" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">5.3%</text>
+      <rect x="220" y="154" width="640" height="12" rx="6" fill="#111827"/>
+      <rect x="220" y="154" width="39" height="12" rx="6" fill="#818cf8">
         <animate attributeName="width" from="0" to="39" dur="0.82s" fill="freeze"/>
       </rect>
-      <text x="36" y="186" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Python</text>
-      <text x="150" y="186" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">4.5%</text>
-      <rect x="210" y="174" width="640" height="14" rx="7" fill="#111827"/>
-      <rect x="210" y="174" width="33" height="14" rx="7" fill="#38bdf8">
+      <text x="36" y="200" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Python</text>
+      <text x="200" y="200" text-anchor="end" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">4.5%</text>
+      <rect x="220" y="190" width="640" height="12" rx="6" fill="#111827"/>
+      <rect x="220" y="190" width="33" height="12" rx="6" fill="#38bdf8">
         <animate attributeName="width" from="0" to="33" dur="0.94s" fill="freeze"/>
       </rect>
-      <text x="36" y="224" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">JavaScript</text>
-      <text x="150" y="224" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">2.9%</text>
-      <rect x="210" y="212" width="640" height="14" rx="7" fill="#111827"/>
-      <rect x="210" y="212" width="22" height="14" rx="7" fill="#eab308">
+      <text x="36" y="236" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">JavaScript</text>
+      <text x="200" y="236" text-anchor="end" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">2.9%</text>
+      <rect x="220" y="226" width="640" height="12" rx="6" fill="#111827"/>
+      <rect x="220" y="226" width="22" height="12" rx="6" fill="#eab308">
         <animate attributeName="width" from="0" to="22" dur="1.06s" fill="freeze"/>
       </rect>
-      <text x="36" y="262" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">CSS</text>
-      <text x="150" y="262" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">0.9%</text>
-      <rect x="210" y="250" width="640" height="14" rx="7" fill="#111827"/>
-      <rect x="210" y="250" width="10" height="14" rx="7" fill="#a78bfa">
-        <animate attributeName="width" from="0" to="10" dur="1.18s" fill="freeze"/>
+      <text x="36" y="272" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">CSS</text>
+      <text x="200" y="272" text-anchor="end" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">0.9%</text>
+      <rect x="220" y="262" width="640" height="12" rx="6" fill="#111827"/>
+      <rect x="220" y="262" width="8" height="12" rx="6" fill="#a78bfa">
+        <animate attributeName="width" from="0" to="8" dur="1.18s" fill="freeze"/>
       </rect>
-      <text x="36" y="300" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">HTML</text>
-      <text x="150" y="300" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">0.3%</text>
-      <rect x="210" y="288" width="640" height="14" rx="7" fill="#111827"/>
-      <rect x="210" y="288" width="10" height="14" rx="7" fill="#f97316">
-        <animate attributeName="width" from="0" to="10" dur="1.2999999999999998s" fill="freeze"/>
+      <text x="36" y="308" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">HTML</text>
+      <text x="200" y="308" text-anchor="end" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">0.3%</text>
+      <rect x="220" y="298" width="640" height="12" rx="6" fill="#111827"/>
+      <rect x="220" y="298" width="8" height="12" rx="6" fill="#f97316">
+        <animate attributeName="width" from="0" to="8" dur="1.2999999999999998s" fill="freeze"/>
       </rect>
 </svg>

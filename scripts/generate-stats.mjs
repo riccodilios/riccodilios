@@ -316,32 +316,35 @@ function galaxySvg(stats) {
     )
     .join("");
 
-  // Repos stay anchored on the spiral — gentle bob only (labels stay upright)
+  // All repos as visible bodies on the spiral (public named, private unnamed but clear)
   const repos = [...stats.allRepos].sort((a, b) => b.commits - a.commits);
+  const n = Math.max(repos.length, 1);
   const planets = repos
     .map((r, i) => {
       const arm = i % 3;
-      const t = 0.22 + (Math.floor(i / 3) / Math.max(Math.ceil(repos.length / 3), 1)) * 0.7;
-      const angle = arm * ((Math.PI * 2) / 3) + t * Math.PI * 2.1 + 0.15;
-      const radius = 40 + t * 170;
+      const slot = Math.floor(i / 3);
+      const slots = Math.ceil(n / 3);
+      const t = 0.18 + (slot / Math.max(slots - 1, 1)) * 0.72;
+      const angle = arm * ((Math.PI * 2) / 3) + t * Math.PI * 2.05 + 0.35;
+      const radius = 48 + t * 168;
       const x = cx + Math.cos(angle) * radius;
       const y = cy + Math.sin(angle) * radius * flatten;
       const body = r.isPrivate
-        ? 2.6 + Math.min(4, Math.sqrt(r.commits || 1) * 0.28)
-        : 4.2 + Math.min(5, Math.sqrt(r.commits || 1) * 0.35);
+        ? 5.2 + Math.min(3.5, Math.sqrt(r.commits || 1) * 0.22)
+        : 6.5 + Math.min(4, Math.sqrt(r.commits || 1) * 0.3);
       const color = r.primaryLanguage?.color || armColors[arm % armColors.length];
-      const bob = 2.2 + (i % 5) * 0.55;
-      const dur = 3.6 + (i % 7) * 0.55;
+      const bob = 1.8 + (i % 5) * 0.4;
+      const dur = 4 + (i % 7) * 0.5;
       const label = r.isPrivate
-        ? ""
-        : `<text x="${(body + 8).toFixed(1)}" y="4" fill="#f1f5f9" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">★ ${r.stargazerCount}  ${esc(r.name)}</text>`;
+        ? `<circle cx="0" cy="0" r="${(body + 2.2).toFixed(1)}" fill="none" stroke="${color}" stroke-width="1.2" stroke-opacity="0.85" stroke-dasharray="2.5 2"/>`
+        : `<text x="${(body + 9).toFixed(1)}" y="4" fill="#f8fafc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">★ ${r.stargazerCount}  ${esc(r.name)}</text>`;
       return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
-        <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 ${(-bob).toFixed(1)}; ${(bob * 0.35).toFixed(1)} ${(bob * 0.4).toFixed(1)}; 0 0" dur="${dur.toFixed(1)}s" begin="${(i % 8) * 0.2}s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="${(body * 2.1).toFixed(1)}" fill="${color}" opacity="0.18" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="${body.toFixed(1)}" fill="${color}" stroke="#0b1220" stroke-width="0.7">
-          <animate attributeName="opacity" values="0.8;1;0.85;1;0.8" dur="${(4 + (i % 5) * 0.4).toFixed(1)}s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 ${(-bob).toFixed(1)}; ${(bob * 0.3).toFixed(1)} ${(bob * 0.35).toFixed(1)}; 0 0" dur="${dur.toFixed(1)}s" begin="${(i % 8) * 0.18}s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="${(body * 2.2).toFixed(1)}" fill="${color}" opacity="0.22" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="${body.toFixed(1)}" fill="${color}" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
+          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="${(4.2 + (i % 5) * 0.35).toFixed(1)}s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="${(-body * 0.3).toFixed(1)}" cy="${(-body * 0.28).toFixed(1)}" r="${Math.max(0.7, body * 0.2).toFixed(1)}" fill="#fff" opacity="0.35"/>
+        <circle cx="${(-body * 0.28).toFixed(1)}" cy="${(-body * 0.25).toFixed(1)}" r="${Math.max(0.9, body * 0.22).toFixed(1)}" fill="#fff" opacity="0.4"/>
         ${label}
       </g>`;
     })
@@ -350,9 +353,9 @@ function galaxySvg(stats) {
   const armLegend = arms
     .map(
       (l, i) => `
-      <circle cx="36" cy="${292 + i * 26}" r="4" fill="${l.color}"/>
-      <text x="50" y="${296 + i * 26}" fill="#cbd5e1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">${esc(l.name)}</text>
-      <text x="160" y="${296 + i * 26}" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">${l.pct}%</text>`,
+      <circle cx="36" cy="${278 + i * 26}" r="4" fill="${l.color}"/>
+      <text x="50" y="${282 + i * 26}" fill="#cbd5e1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">${esc(l.name)}</text>
+      <text x="168" y="${282 + i * 26}" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">${l.pct}%</text>`,
     )
     .join("");
 
@@ -361,9 +364,9 @@ function galaxySvg(stats) {
   <text x="36" y="42" fill="#60a5fa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="2">REPO GALAXY</text>
   <text x="36" y="78" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="700">@${esc(stats.login)}</text>
   <text x="36" y="108" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">${stats.stars} stars · ${stats.totalRepos} repositories</text>
-  <text x="36" y="132" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Spiral formation · repos hold station and drift</text>
+  <text x="36" y="132" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">${stats.publicRepos} named · ${stats.privateRepos} private bodies</text>
 
-  <text x="36" y="268" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.5">ARMS</text>
+  <text x="36" y="258" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.5">ARMS</text>
   ${armLegend}
 
   ${haze}
@@ -409,23 +412,25 @@ function overviewSvg(stats) {
 function languagesSvg(stats) {
   const top = stats.languages.slice(0, 6);
   const max = Math.max(...top.map((l) => l.pct), 1);
+  const barX = 220;
+  const barW = 640;
   const rows = top
     .map((l, i) => {
-      const y = 110 + i * 38;
-      const w = Math.max(10, Math.round((l.pct / max) * 640));
+      const y = 128 + i * 36;
+      const w = Math.max(8, Math.round((l.pct / max) * barW));
       return `
       <text x="36" y="${y}" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">${esc(l.name)}</text>
-      <text x="150" y="${y}" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">${l.pct}%</text>
-      <rect x="210" y="${y - 12}" width="640" height="14" rx="7" fill="#111827"/>
-      <rect x="210" y="${y - 12}" width="${w}" height="14" rx="7" fill="${l.color}">
+      <text x="200" y="${y}" text-anchor="end" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">${l.pct}%</text>
+      <rect x="${barX}" y="${y - 10}" width="${barW}" height="12" rx="6" fill="#111827"/>
+      <rect x="${barX}" y="${y - 10}" width="${w}" height="12" rx="6" fill="${l.color}">
         <animate attributeName="width" from="0" to="${w}" dur="${0.7 + i * 0.12}s" fill="freeze"/>
       </rect>`;
     })
     .join("");
   const inner = `
-  <text x="36" y="42" fill="#60a5fa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="2">ELEMENTS</text>
-  <text x="36" y="74" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">Language stack</text>
-  <text x="36" y="98" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Repository-weighted · public + private</text>
+  <text x="36" y="40" fill="#60a5fa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="2">ELEMENTS</text>
+  <text x="36" y="70" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">Language stack</text>
+  <text x="36" y="96" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Repository-weighted across public and private repos</text>
   ${rows}`;
   return shell(900, 360, inner, "Language stack");
 }
@@ -483,39 +488,56 @@ function projectsSvg(stats) {
   return shell(900, 450, inner, "Brightest stars project cards");
 }
 
+function wrapBlurb(text, max = 46) {
+  const words = String(text).split(/\s+/);
+  const lines = [];
+  let cur = "";
+  for (const w of words) {
+    const next = cur ? `${cur} ${w}` : w;
+    if (next.length > max && cur) {
+      lines.push(cur);
+      cur = w;
+    } else cur = next;
+    if (lines.length === 2) break;
+  }
+  if (cur && lines.length < 2) lines.push(cur);
+  return [lines[0] || "", lines[1] || ""];
+}
+
 function advancedGridSvg(cards, opts) {
   const { kicker, title, meta, stroke = "#312e81", badge = "ADVANCED" } = opts;
+  const cardH = 150;
   const body = cards
     .map((c, i) => {
       const col = i % 2;
       const row = Math.floor(i / 2);
       const x = 28 + col * 430;
-      const y = 92 + row * 148;
-      const line1 = c.blurb.slice(0, 58);
-      const line2 = c.blurb.length > 58 ? c.blurb.slice(58, 112) : "";
+      const y = 92 + row * (cardH + 14);
+      const [line1, line2] = wrapBlurb(c.blurb, 44);
+      const badgeW = Math.max(92, badge.length * 8 + 28);
       return `
     <g>
-      <rect x="${x}" y="${y}" width="414" height="136" rx="16" fill="#0b1324" stroke="${stroke}"/>
-      <rect x="${x + 18}" y="${y + 16}" width="${badge.length > 10 ? 108 : 92}" height="20" rx="6" fill="#1e1b4b"/>
+      <rect x="${x}" y="${y}" width="414" height="${cardH}" rx="16" fill="#0b1324" stroke="${stroke}"/>
+      <rect x="${x + 18}" y="${y + 16}" width="${badgeW}" height="20" rx="6" fill="#1e1b4b"/>
       <text x="${x + 28}" y="${y + 30}" fill="#a5b4fc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">${esc(badge)}</text>
       <circle cx="${x + 392}" cy="${y + 26}" r="5" fill="#22c55e">
         <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/>
       </circle>
-      <text x="${x + 18}" y="${y + 58}" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">${esc(c.code)} · ${esc(c.title)}</text>
-      <text x="${x + 18}" y="${y + 80}" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">${esc(line1)}</text>
-      <text x="${x + 18}" y="${y + 98}" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">${esc(line2)}</text>
-      <text x="${x + 18}" y="${y + 120}" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">${esc(c.stack)}</text>
-      ${donut(x + 360, y + 78, 24, c.pct, "#6366f1")}
+      <text x="${x + 18}" y="${y + 58}" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">${esc(c.code)} · ${esc(c.title)}</text>
+      <text x="${x + 18}" y="${y + 82}" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">${esc(line1)}</text>
+      <text x="${x + 18}" y="${y + 100}" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">${esc(line2)}</text>
+      <text x="${x + 18}" y="${y + 130}" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">${esc(c.stack)}</text>
+      ${donut(x + 372, y + 88, 22, c.pct, "#6366f1")}
     </g>`;
     })
     .join("");
 
   const rows = Math.ceil(cards.length / 2);
-  const h = 92 + rows * 148 + 24;
+  const h = 92 + rows * (cardH + 14) + 20;
   const inner = `
   <text x="28" y="34" fill="#60a5fa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="2">${esc(kicker)}</text>
   <text x="28" y="64" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">${esc(title)}</text>
-  <text x="620" y="60" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">${esc(meta)}</text>
+  <text x="680" y="60" text-anchor="end" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">${esc(meta)}</text>
   ${body}`;
   return shell(900, h, inner, title);
 }
