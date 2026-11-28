@@ -166,16 +166,28 @@ function aggregate(user) {
   let publicCount = 0;
   let privateCount = 0;
   const publicRepos = [];
+  const allRepos = [];
 
   for (const r of nodes) {
+    const commitsN = r.defaultBranchRef?.target?.history?.totalCount || 0;
     if (r.isPrivate) privateCount += 1;
     else {
       publicCount += 1;
       publicRepos.push(r);
     }
+    allRepos.push({
+      name: r.name,
+      isPrivate: r.isPrivate,
+      stargazerCount: r.stargazerCount,
+      commits: commitsN,
+      primaryLanguage: r.primaryLanguage,
+      updatedAt: r.updatedAt,
+      description: r.description,
+      languages: r.languages,
+    });
     stars += r.stargazerCount;
     forks += r.forkCount;
-    commits += r.defaultBranchRef?.target?.history?.totalCount || 0;
+    commits += commitsN;
     for (const e of r.languages?.edges || []) {
       langBytes[e.node.name] = (langBytes[e.node.name] || 0) + e.size;
     }
@@ -204,6 +216,7 @@ function aggregate(user) {
     languageCount: languages.length,
     languages,
     publicList: publicRepos,
+    allRepos,
   };
 }
 
@@ -246,43 +259,90 @@ function shell(w, h, inner, aria) {
 }
 
 function galaxySvg(stats) {
-  const arms = stats.languages.slice(0, 3);
-  const pubs = stats.publicList.filter((r) => r.name !== "riccodilios").concat(
-    stats.publicList.filter((r) => r.name === "riccodilios"),
-  );
-  const cx = 610;
-  const cy = 210;
+  const arms = stats.languages.slice(0, 4);
+  const cx = 620;
+  const cy = 215;
+  const dustColors = ["#e2e8f0", "#93c5fd", "#c4b5fd", "#fde68a", "#67e8f9", "#f9a8d4", "#a5b4fc", "#7dd3fc", "#fda4af"];
+  const planetColors = ["#3b82f6", "#eab308", "#a78bfa", "#38bdf8", "#f472b6", "#34d399", "#f97316", "#818cf8", "#22d3ee"];
 
-  const field = Array.from({ length: 120 }, (_, i) => {
-    const a = (i / 120) * Math.PI * 10;
-    const r = 18 + i * 1.55;
-    const x = cx + Math.cos(a) * r * 0.95;
-    const y = cy + Math.sin(a) * r * 0.62;
-    const color = arms[i % Math.max(arms.length, 1)]?.color || "#3b82f6";
-    const s = i % 9 === 0 ? 3.2 : i % 4 === 0 ? 2.1 : 1.3;
-    return `<circle class="pulse" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s}" fill="${color}" opacity="${0.35 + (i % 5) * 0.1}">
-      <animate attributeName="opacity" values="${0.3 + (i % 4) * 0.1};1;${0.3 + (i % 4) * 0.1}" dur="${2.5 + (i % 5) * 0.35}s" repeatCount="indefinite"/>
-    </circle>`;
+  // Soft dust / background field — irregular spiral spacing, varied sizes & twinkle
+  const dustLayers = [
+    { count: 70, speed: 140, reverse: false, scale: 1.0 },
+    { count: 55, speed: 95, reverse: true, scale: 0.82 },
+    { count: 40, speed: 62, reverse: false, scale: 0.64 },
+  ].map((layer, li) => {
+    const dots = Array.from({ length: layer.count }, (_, i) => {
+      const seed = (i * 37 + li * 91) % 97;
+      const turns = 2.4 + (seed % 7) * 0.18;
+      const a = (i / layer.count) * Math.PI * 2 * turns + seed * 0.07;
+      const r = 22 + i * (1.1 + (seed % 5) * 0.12) + (seed % 9);
+      const x = cx + Math.cos(a) * r * (0.88 + (seed % 4) * 0.04) * layer.scale;
+      const y = cy + Math.sin(a) * r * (0.52 + (seed % 5) * 0.03) * layer.scale;
+      const s = 0.45 + (seed % 8) * 0.28 + (i % 11 === 0 ? 1.1 : 0);
+      const color = dustColors[(i + li * 3) % dustColors.length];
+      const op0 = 0.15 + (seed % 6) * 0.08;
+      const op1 = Math.min(0.95, op0 + 0.35 + (seed % 4) * 0.08);
+      const dur = (1.8 + (seed % 10) * 0.37).toFixed(2);
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(2)}" fill="${color}" opacity="${op0.toFixed(2)}">
+        <animate attributeName="opacity" values="${op0.toFixed(2)};${op1.toFixed(2)};${op0.toFixed(2)}" dur="${dur}s" begin="${(seed % 17) * 0.11}s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="${s.toFixed(2)};${(s * 1.35).toFixed(2)};${s.toFixed(2)}" dur="${(dur * 1.3).toFixed(2)}s" begin="${(seed % 13) * 0.09}s" repeatCount="indefinite"/>
+      </circle>`;
+    }).join("");
+    const from = layer.reverse ? 360 : 0;
+    const to = layer.reverse ? 0 : 360;
+    return `<g>
+      <animateTransform attributeName="transform" type="rotate" from="${from} ${cx} ${cy}" to="${to} ${cx} ${cy}" dur="${layer.speed}s" repeatCount="indefinite"/>
+      ${dots}
+    </g>`;
   }).join("");
 
-  const labels = pubs.slice(0, 4).map((r, i) => {
-    const a = -0.4 + i * 0.85;
-    const rad = 95 + i * 28;
-    const x = cx + Math.cos(a) * rad;
-    const y = cy + Math.sin(a) * rad * 0.7;
-    return `
-      <g class="float" style="animation-delay:${i * 0.35}s">
-        <circle cx="${x}" cy="${y}" r="5" fill="#fbbf24" filter="url(#glow)"/>
-        <text x="${x + 10}" y="${y + 4}" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">★ ${r.stargazerCount}  ${esc(r.name)}</text>
+  // Faint orbital rings
+  const rings = [70, 105, 140, 175, 210]
+    .map(
+      (r, i) =>
+        `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${(r * 0.58).toFixed(1)}" fill="none" stroke="#334155" stroke-opacity="${0.18 - i * 0.02}" stroke-dasharray="${4 + i} ${6 + i}"/>`,
+    )
+    .join("");
+
+  // Every repository as an orbiting planet (private = unlabeled)
+  const repos = [...stats.allRepos].sort((a, b) => b.commits - a.commits);
+  const planets = repos
+    .map((r, i) => {
+      const lane = 68 + (i % 5) * 34 + (i % 3) * 6;
+      const start = (i / Math.max(repos.length, 1)) * 360;
+      const dur = 28 + (i % 7) * 9 + (i % 5) * 3; // varied orbital periods
+      const reverse = i % 3 === 0;
+      const from = reverse ? start + 360 : start;
+      const to = reverse ? start : start + 360;
+      const body = 3.2 + Math.min(6, Math.sqrt(r.commits || 1) * 0.45) + (r.isPrivate ? 0 : 1.2);
+      const color =
+        r.primaryLanguage?.color ||
+        planetColors[i % planetColors.length] ||
+        "#60a5fa";
+      const glowR = body * 1.8;
+      const label = r.isPrivate
+        ? ""
+        : `<text x="${(lane + body + 6).toFixed(1)}" y="4" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">★ ${r.stargazerCount}  ${esc(r.name)}</text>`;
+      return `<g>
+        <animateTransform attributeName="transform" type="rotate" from="${from} ${cx} ${cy}" to="${to} ${cx} ${cy}" dur="${dur}s" repeatCount="indefinite"/>
+        <g transform="translate(${cx}, ${cy})">
+          <circle cx="${lane}" cy="0" r="${glowR.toFixed(1)}" fill="${color}" opacity="0.16" filter="url(#glow)"/>
+          <circle cx="${lane}" cy="0" r="${body.toFixed(1)}" fill="${color}" stroke="#0b1220" stroke-width="0.8">
+            <animate attributeName="opacity" values="0.75;1;0.8;1;0.75" dur="${(3.2 + (i % 6) * 0.5).toFixed(1)}s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="${(lane - body * 0.35).toFixed(1)}" cy="${(-body * 0.3).toFixed(1)}" r="${Math.max(0.8, body * 0.22).toFixed(1)}" fill="#fff" opacity="0.35"/>
+          ${label}
+        </g>
       </g>`;
-  }).join("");
+    })
+    .join("");
 
   const armLegend = arms
     .map(
       (l, i) => `
-      <circle cx="36" cy="${292 + i * 28}" r="4" fill="${l.color}"/>
-      <text x="50" y="${296 + i * 28}" fill="#cbd5e1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">${esc(l.name)}</text>
-      <text x="160" y="${296 + i * 28}" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">${l.pct}%</text>`,
+      <circle cx="36" cy="${300 + i * 26}" r="4" fill="${l.color}"/>
+      <text x="50" y="${304 + i * 26}" fill="#cbd5e1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">${esc(l.name)}</text>
+      <text x="160" y="${304 + i * 26}" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">${l.pct}%</text>`,
     )
     .join("");
 
@@ -290,21 +350,22 @@ function galaxySvg(stats) {
   <text x="36" y="42" fill="#60a5fa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="2">REPO GALAXY</text>
   <text x="36" y="78" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="700">@${esc(stats.login)}</text>
   <text x="36" y="108" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">${stats.stars} stars · ${stats.totalRepos} repositories</text>
-  <text x="36" y="132" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Public stars mapped · private mass folded into the arms</text>
+  <text x="36" y="132" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Every repo orbits · private bodies stay unnamed</text>
 
-  <text x="36" y="268" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.5">ARMS</text>
+  <text x="36" y="278" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.5">ARMS</text>
   ${armLegend}
 
-  <g>
-    <animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="56s" repeatCount="indefinite"/>
-    ${field}
-  </g>
-  ${labels}
-  <circle cx="${cx}" cy="${cy}" r="10" fill="#93c5fd" filter="url(#glow)">
-    <animate attributeName="r" values="8;12;8" dur="3s" repeatCount="indefinite"/>
-  </circle>`;
+  ${rings}
+  ${dustLayers}
+  ${planets}
 
-  return shell(900, 400, inner, "Animated repository galaxy");
+  <circle cx="${cx}" cy="${cy}" r="14" fill="#93c5fd" filter="url(#glow)" opacity="0.9">
+    <animate attributeName="r" values="11;16;12;15;11" dur="7.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.7;1;0.85;1;0.7" dur="5.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="${cx}" cy="${cy}" r="5" fill="#eff6ff"/>`;
+
+  return shell(900, 430, inner, "Animated repository galaxy");
 }
 
 function overviewSvg(stats) {
@@ -439,19 +500,24 @@ function privateSvg() {
 
 function heroSvg(stats) {
   const inner = `
-  <text x="450" y="78" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="700">Ricco</text>
-  <text x="450" y="118" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18">Full Stack Product Engineer</text>
-  <text x="450" y="150" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">${stats.totalRepos} systems · ${stats.commits} commits · ${stats.contributions} contributions</text>
-  <g>
-    <rect x="255" y="178" width="120" height="34" rx="17" fill="#0b1324" stroke="#334155"/>
-    <text x="315" y="200" text-anchor="middle" fill="#93c5fd" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Portfolio</text>
-    <rect x="390" y="178" width="120" height="34" rx="17" fill="#0b1324" stroke="#334155"/>
-    <text x="450" y="200" text-anchor="middle" fill="#93c5fd" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">LinkedIn</text>
-    <rect x="525" y="178" width="120" height="34" rx="17" fill="#0b1324" stroke="#334155"/>
-    <text x="585" y="200" text-anchor="middle" fill="#93c5fd" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">GitHub</text>
-  </g>`;
-  return shell(900, 240, inner, "Ricco hero");
+  <text x="450" y="88" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="700">Ricco</text>
+  <text x="450" y="128" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18">Full Stack Product Engineer</text>
+  <text x="450" y="160" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">${stats.totalRepos} systems · ${stats.commits} commits · ${stats.contributions} contributions</text>`;
+  return shell(900, 200, inner, "Ricco hero");
 }
+
+function linkButtonSvg(label) {
+  return shell(
+    160,
+    44,
+    `<rect x="1" y="1" width="158" height="42" rx="21" fill="#0b1324" stroke="#334155"/>
+     <text x="80" y="28" text-anchor="middle" fill="#93c5fd" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">${esc(label)}</text>`,
+    label,
+  );
+}
+
+/** Highest-signal public product repos for Brightest stars (exactly two, side-by-side). */
+const BRIGHTEST = ["gearvo", "capsule"];
 
 const data = await ghGraphql(QUERY, { login: LOGIN });
 const stats = aggregate(data.user);
@@ -487,6 +553,9 @@ function sectionTitle(kicker, title, w = 900, h = 72) {
 }
 
 writeFileSync(join(OUT, "hero.svg"), heroSvg(stats));
+writeFileSync(join(OUT, "btn-portfolio.svg"), linkButtonSvg("Portfolio"));
+writeFileSync(join(OUT, "btn-linkedin.svg"), linkButtonSvg("LinkedIn"));
+writeFileSync(join(OUT, "btn-github.svg"), linkButtonSvg("GitHub"));
 writeFileSync(join(OUT, "galaxy.svg"), galaxySvg(stats));
 writeFileSync(join(OUT, "overview.svg"), overviewSvg(stats));
 writeFileSync(join(OUT, "languages.svg"), languagesSvg(stats));
@@ -495,8 +564,8 @@ writeFileSync(join(OUT, "section-brightest.svg"), sectionTitle("PROJECTS.LIST", 
 writeFileSync(join(OUT, "section-private.svg"), sectionTitle("RESTRICTED", "Private engineering"));
 writeFileSync(join(OUT, "private.svg"), privateSvg());
 
-const linkable = stats.publicList.filter((r) => r.name !== "riccodilios");
-for (const r of linkable) {
+const brightest = BRIGHTEST.map((name) => stats.publicList.find((r) => r.name === name)).filter(Boolean);
+for (const r of brightest) {
   writeFileSync(join(OUT, `project-${r.name}.svg`), projectCardSvg(r));
 }
 
