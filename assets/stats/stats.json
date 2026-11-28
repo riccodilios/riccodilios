@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-11-28T10:38:56.564Z",
+  "login": "riccodilios",
+  "publicRepos": 4,
+  "privateRepos": 15,
+  "totalRepos": 19,
+  "commits": 659,
+  "stars": 0,
+  "forks": 0,
+  "contributions": 898,
+  "languageCount": 9,
+  "languages": [
+    {
+      "name": "TypeScript",
+      "pct": 86
+    },
+    {
+      "name": "PLpgSQL",
+      "pct": 5.3
+    },
+    {
+      "name": "Python",
+      "pct": 4.5
+    },
+    {
+      "name": "JavaScript",
+      "pct": 2.8
+    },
+    {
+      "name": "CSS",
+      "pct": 0.9
+    },
+    {
+      "name": "HTML",
+      "pct": 0.3
+    },
+    {
+      "name": "Shell",
+      "pct": 0.1
+    },
+    {
+      "name": "PowerShell",
+      "pct": 0
+    },
+    {
+      "name": "Dockerfile",
+      "pct": 0
+    }
+  ]
+}
