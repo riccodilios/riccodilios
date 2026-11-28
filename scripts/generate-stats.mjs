@@ -46,6 +46,13 @@ query($login: String!) {
   }
 }`;
 
+/** Galaxy display: drop noise repos, rename test repos for the map. */
+const GALAXY_EXCLUDE = new Set(["d-diary"]);
+const GALAXY_LABELS = {
+  "alytic-test-1": "alytic",
+  "alytic-test-v1": "alytic",
+};
+
 /** Public project blurbs — only used for public repos. */
 const PUBLIC_BLURBS = {
   gearvo: "Multi-tenant automotive business OS — CRM, inventory, repairs, payments.",
@@ -317,7 +324,9 @@ function galaxySvg(stats) {
     .join("");
 
   // All repos as small labeled stars on the spiral (public + private names)
-  const repos = [...stats.allRepos].sort((a, b) => b.commits - a.commits);
+  const repos = [...stats.allRepos]
+    .filter((r) => !GALAXY_EXCLUDE.has(r.name))
+    .sort((a, b) => b.commits - a.commits);
   const n = Math.max(repos.length, 1);
   const planets = repos
     .map((r, i) => {
@@ -338,13 +347,14 @@ function galaxySvg(stats) {
       const flip = x > 820;
       const tx = flip ? -(body + 7) : labelX;
       const anchor = flip ? "end" : "start";
+      const label = GALAXY_LABELS[r.name] || r.name;
       return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 ${(-bob).toFixed(1)}; ${(bob * 0.25).toFixed(1)} ${(bob * 0.3).toFixed(1)}; 0 0" dur="${dur.toFixed(1)}s" begin="${(i % 8) * 0.18}s" repeatCount="indefinite"/>
         <circle cx="0" cy="0" r="${(body * 2.8).toFixed(1)}" fill="${color}" opacity="0.2" filter="url(#glow)"/>
         <circle cx="0" cy="0" r="${body.toFixed(1)}" fill="${color}">
           <animate attributeName="opacity" values="0.75;1;0.85;1;0.75" dur="${(3.6 + (i % 5) * 0.4).toFixed(1)}s" repeatCount="indefinite"/>
         </circle>
-        <text x="${tx.toFixed(1)}" y="3.5" text-anchor="${anchor}" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">★ ${r.stargazerCount}  ${esc(r.name)}</text>
+        <text x="${tx.toFixed(1)}" y="3.5" text-anchor="${anchor}" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">★ ${r.stargazerCount}  ${esc(label)}</text>
       </g>`;
     })
     .join("");
