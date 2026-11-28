@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" role="img" aria-label="Private engineering portfolio cards">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" role="img" aria-label="Private engineering">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#05070f"/>
@@ -32,98 +32,122 @@
   <rect width="900" height="560" rx="20" fill="url(#nebula)"/>
   <rect x="1.2" y="1.2" width="897.6" height="557.6" rx="18.5" fill="none" stroke="url(#stroke)" stroke-width="1.4"/>
   
-  <text x="28" y="36" fill="#a78bfa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="2">RESTRICTED</text>
-  <text x="28" y="68" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">Private engineering</text>
-  <text x="620" y="64" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">source withheld</text>
+  <text x="28" y="34" fill="#60a5fa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="2">RESTRICTED</text>
+  <text x="28" y="64" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">Private engineering</text>
+  <text x="620" y="60" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">source withheld</text>
   
     <g>
-      <rect x="28" y="100" width="414" height="132" rx="16" fill="#0b1324" stroke="#312e81"/>
-      <rect x="46" y="116" width="92" height="20" rx="6" fill="#1e1b4b"/>
-      <text x="56" y="130" fill="#a5b4fc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">CONFIDENTIAL</text>
-      <text x="46" y="158" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">IGRC · Enterprise GRC</text>
-      <text x="46" y="182" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Governance, risk &amp; compliance platform for regulated orgs.</text>
-      <text x="46" y="208" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">TS · Postgres · OpenAPI · AI</text>
+      <rect x="28" y="92" width="414" height="136" rx="16" fill="#0b1324" stroke="#312e81"/>
+      <rect x="46" y="108" width="108" height="20" rx="6" fill="#1e1b4b"/>
+      <text x="56" y="122" fill="#a5b4fc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">CONFIDENTIAL</text>
+      <circle cx="420" cy="118" r="5" fill="#22c55e">
+        <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="46" y="150" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">IGRC · Enterprise GRC</text>
+      <text x="46" y="172" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Governance, risk &amp; compliance platform for regulated orgs.</text>
+      <text x="46" y="190" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12"></text>
+      <text x="46" y="212" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">TS · Postgres · OpenAPI · AI</text>
       
-    <circle cx="388" cy="172" r="24" fill="none" stroke="#1e293b" stroke-width="8"/>
-    <circle cx="388" cy="172" r="24" fill="none" stroke="#6366f1" stroke-width="8"
-      stroke-linecap="round" stroke-dasharray="138.73273158252528 150.79644737231007" transform="rotate(-90 388 172)">
+    <circle cx="388" cy="170" r="24" fill="none" stroke="#1e293b" stroke-width="8"/>
+    <circle cx="388" cy="170" r="24" fill="none" stroke="#6366f1" stroke-width="8"
+      stroke-linecap="round" stroke-dasharray="138.73273158252528 150.79644737231007" transform="rotate(-90 388 170)">
       <animate attributeName="stroke-dasharray" from="0 150.79644737231007" to="138.73273158252528 150.79644737231007" dur="1.1s" fill="freeze"/>
     </circle>
-    <text x="388" y="177" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">92%</text>
+    <text x="388" y="175" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">92%</text>
     </g>
     <g>
-      <rect x="458" y="100" width="414" height="132" rx="16" fill="#0b1324" stroke="#312e81"/>
-      <rect x="476" y="116" width="92" height="20" rx="6" fill="#1e1b4b"/>
-      <text x="486" y="130" fill="#a5b4fc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">CONFIDENTIAL</text>
-      <text x="476" y="158" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">HILM · AI Workspace OS</text>
-      <text x="476" y="182" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Personal + workspace operating system with hard domain boundaries.</text>
-      <text x="476" y="208" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">React · Supabase · PWA · AI</text>
+      <rect x="458" y="92" width="414" height="136" rx="16" fill="#0b1324" stroke="#312e81"/>
+      <rect x="476" y="108" width="108" height="20" rx="6" fill="#1e1b4b"/>
+      <text x="486" y="122" fill="#a5b4fc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">CONFIDENTIAL</text>
+      <circle cx="850" cy="118" r="5" fill="#22c55e">
+        <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="476" y="150" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">HILM · AI Workspace OS</text>
+      <text x="476" y="172" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Personal + workspace operating system with hard domain bou</text>
+      <text x="476" y="190" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">ndaries.</text>
+      <text x="476" y="212" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">React · Supabase · PWA · AI</text>
       
-    <circle cx="818" cy="172" r="24" fill="none" stroke="#1e293b" stroke-width="8"/>
-    <circle cx="818" cy="172" r="24" fill="none" stroke="#6366f1" stroke-width="8"
-      stroke-linecap="round" stroke-dasharray="141.74866052997146 150.79644737231007" transform="rotate(-90 818 172)">
+    <circle cx="818" cy="170" r="24" fill="none" stroke="#1e293b" stroke-width="8"/>
+    <circle cx="818" cy="170" r="24" fill="none" stroke="#6366f1" stroke-width="8"
+      stroke-linecap="round" stroke-dasharray="141.74866052997146 150.79644737231007" transform="rotate(-90 818 170)">
       <animate attributeName="stroke-dasharray" from="0 150.79644737231007" to="141.74866052997146 150.79644737231007" dur="1.1s" fill="freeze"/>
     </circle>
-    <text x="818" y="177" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">94%</text>
+    <text x="818" y="175" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">94%</text>
     </g>
     <g>
-      <rect x="28" y="248" width="414" height="132" rx="16" fill="#0b1324" stroke="#312e81"/>
-      <rect x="46" y="264" width="92" height="20" rx="6" fill="#1e1b4b"/>
-      <text x="56" y="278" fill="#a5b4fc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">CONFIDENTIAL</text>
-      <text x="46" y="306" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">FIN · Personal Finance</text>
-      <text x="46" y="330" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Encrypted finance SaaS with regional payments and AI insights.</text>
-      <text x="46" y="356" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">Next · Convex · Clerk · Pay</text>
+      <rect x="28" y="240" width="414" height="136" rx="16" fill="#0b1324" stroke="#312e81"/>
+      <rect x="46" y="256" width="108" height="20" rx="6" fill="#1e1b4b"/>
+      <text x="56" y="270" fill="#a5b4fc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">CONFIDENTIAL</text>
+      <circle cx="420" cy="266" r="5" fill="#22c55e">
+        <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="46" y="298" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">FIN · Personal Finance</text>
+      <text x="46" y="320" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Encrypted finance SaaS with regional payments and AI insig</text>
+      <text x="46" y="338" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">hts.</text>
+      <text x="46" y="360" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">Next · Convex · Clerk · Pay</text>
       
-    <circle cx="388" cy="320" r="24" fill="none" stroke="#1e293b" stroke-width="8"/>
-    <circle cx="388" cy="320" r="24" fill="none" stroke="#6366f1" stroke-width="8"
-      stroke-linecap="round" stroke-dasharray="132.70087368763285 150.79644737231007" transform="rotate(-90 388 320)">
+    <circle cx="388" cy="318" r="24" fill="none" stroke="#1e293b" stroke-width="8"/>
+    <circle cx="388" cy="318" r="24" fill="none" stroke="#6366f1" stroke-width="8"
+      stroke-linecap="round" stroke-dasharray="132.70087368763285 150.79644737231007" transform="rotate(-90 388 318)">
       <animate attributeName="stroke-dasharray" from="0 150.79644737231007" to="132.70087368763285 150.79644737231007" dur="1.1s" fill="freeze"/>
     </circle>
-    <text x="388" y="325" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">88%</text>
+    <text x="388" y="323" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">88%</text>
     </g>
     <g>
-      <rect x="458" y="248" width="414" height="132" rx="16" fill="#0b1324" stroke="#312e81"/>
-      <rect x="476" y="264" width="92" height="20" rx="6" fill="#1e1b4b"/>
-      <text x="486" y="278" fill="#a5b4fc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">CONFIDENTIAL</text>
-      <text x="476" y="306" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">RIV · Competitor Intel</text>
-      <text x="476" y="330" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">URL/idea → crawl + LLM reports and actionable themes.</text>
-      <text x="476" y="356" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">Next · Convex · Scraper</text>
+      <rect x="458" y="240" width="414" height="136" rx="16" fill="#0b1324" stroke="#312e81"/>
+      <rect x="476" y="256" width="108" height="20" rx="6" fill="#1e1b4b"/>
+      <text x="486" y="270" fill="#a5b4fc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">CONFIDENTIAL</text>
+      <circle cx="850" cy="266" r="5" fill="#22c55e">
+        <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="476" y="298" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">RIV · Competitor Intel</text>
+      <text x="476" y="320" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">URL/idea → crawl + LLM reports and actionable themes.</text>
+      <text x="476" y="338" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12"></text>
+      <text x="476" y="360" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">Next · Convex · Scraper</text>
       
-    <circle cx="818" cy="320" r="24" fill="none" stroke="#1e293b" stroke-width="8"/>
-    <circle cx="818" cy="320" r="24" fill="none" stroke="#6366f1" stroke-width="8"
-      stroke-linecap="round" stroke-dasharray="135.71680263507906 150.79644737231007" transform="rotate(-90 818 320)">
+    <circle cx="818" cy="318" r="24" fill="none" stroke="#1e293b" stroke-width="8"/>
+    <circle cx="818" cy="318" r="24" fill="none" stroke="#6366f1" stroke-width="8"
+      stroke-linecap="round" stroke-dasharray="135.71680263507906 150.79644737231007" transform="rotate(-90 818 318)">
       <animate attributeName="stroke-dasharray" from="0 150.79644737231007" to="135.71680263507906 150.79644737231007" dur="1.1s" fill="freeze"/>
     </circle>
-    <text x="818" y="325" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">90%</text>
+    <text x="818" y="323" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">90%</text>
     </g>
     <g>
-      <rect x="28" y="396" width="414" height="132" rx="16" fill="#0b1324" stroke="#312e81"/>
-      <rect x="46" y="412" width="92" height="20" rx="6" fill="#1e1b4b"/>
-      <text x="56" y="426" fill="#a5b4fc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">CONFIDENTIAL</text>
-      <text x="46" y="454" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">PAB · Autonomous Biz OS</text>
-      <text x="46" y="478" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Agent command center with approvals and job queues.</text>
-      <text x="46" y="504" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">Next · pgvector · AI SDK</text>
+      <rect x="28" y="388" width="414" height="136" rx="16" fill="#0b1324" stroke="#312e81"/>
+      <rect x="46" y="404" width="108" height="20" rx="6" fill="#1e1b4b"/>
+      <text x="56" y="418" fill="#a5b4fc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">CONFIDENTIAL</text>
+      <circle cx="420" cy="414" r="5" fill="#22c55e">
+        <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="46" y="446" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">PAB · Autonomous Biz OS</text>
+      <text x="46" y="468" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Agent command center with approvals and job queues.</text>
+      <text x="46" y="486" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12"></text>
+      <text x="46" y="508" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">Next · pgvector · AI SDK</text>
       
-    <circle cx="388" cy="468" r="24" fill="none" stroke="#1e293b" stroke-width="8"/>
-    <circle cx="388" cy="468" r="24" fill="none" stroke="#6366f1" stroke-width="8"
-      stroke-linecap="round" stroke-dasharray="131.19290921390976 150.79644737231007" transform="rotate(-90 388 468)">
+    <circle cx="388" cy="466" r="24" fill="none" stroke="#1e293b" stroke-width="8"/>
+    <circle cx="388" cy="466" r="24" fill="none" stroke="#6366f1" stroke-width="8"
+      stroke-linecap="round" stroke-dasharray="131.19290921390976 150.79644737231007" transform="rotate(-90 388 466)">
       <animate attributeName="stroke-dasharray" from="0 150.79644737231007" to="131.19290921390976 150.79644737231007" dur="1.1s" fill="freeze"/>
     </circle>
-    <text x="388" y="473" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">87%</text>
+    <text x="388" y="471" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">87%</text>
     </g>
     <g>
-      <rect x="458" y="396" width="414" height="132" rx="16" fill="#0b1324" stroke="#312e81"/>
-      <rect x="476" y="412" width="92" height="20" rx="6" fill="#1e1b4b"/>
-      <text x="486" y="426" fill="#a5b4fc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">CONFIDENTIAL</text>
-      <text x="476" y="454" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">MED · Health Data Eng</text>
-      <text x="476" y="478" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Read-only medical DB analysis and migration evidence tooling.</text>
-      <text x="476" y="504" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">Python · SQL Server</text>
+      <rect x="458" y="388" width="414" height="136" rx="16" fill="#0b1324" stroke="#312e81"/>
+      <rect x="476" y="404" width="108" height="20" rx="6" fill="#1e1b4b"/>
+      <text x="486" y="418" fill="#a5b4fc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">CONFIDENTIAL</text>
+      <circle cx="850" cy="414" r="5" fill="#22c55e">
+        <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="476" y="446" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">MED · Health Data Eng</text>
+      <text x="476" y="468" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Read-only medical DB analysis and migration evidence tooli</text>
+      <text x="476" y="486" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">ng.</text>
+      <text x="476" y="508" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">Python · SQL Server</text>
       
-    <circle cx="818" cy="468" r="24" fill="none" stroke="#1e293b" stroke-width="8"/>
-    <circle cx="818" cy="468" r="24" fill="none" stroke="#6366f1" stroke-width="8"
-      stroke-linecap="round" stroke-dasharray="128.17698026646354 150.79644737231007" transform="rotate(-90 818 468)">
+    <circle cx="818" cy="466" r="24" fill="none" stroke="#1e293b" stroke-width="8"/>
+    <circle cx="818" cy="466" r="24" fill="none" stroke="#6366f1" stroke-width="8"
+      stroke-linecap="round" stroke-dasharray="128.17698026646354 150.79644737231007" transform="rotate(-90 818 466)">
       <animate attributeName="stroke-dasharray" from="0 150.79644737231007" to="128.17698026646354 150.79644737231007" dur="1.1s" fill="freeze"/>
     </circle>
-    <text x="818" y="473" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">85%</text>
+    <text x="818" y="471" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">85%</text>
     </g>
 </svg>

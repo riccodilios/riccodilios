@@ -483,30 +483,61 @@ function projectsSvg(stats) {
   return shell(900, 450, inner, "Brightest stars project cards");
 }
 
-function privateSvg() {
-  const cards = PRIVATE_CARDS.map((c, i) => {
-    const col = i % 2;
-    const row = Math.floor(i / 2);
-    const x = 28 + col * 430;
-    const y = 100 + row * 148;
-    return `
+function advancedGridSvg(cards, opts) {
+  const { kicker, title, meta, stroke = "#312e81", badge = "ADVANCED" } = opts;
+  const body = cards
+    .map((c, i) => {
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      const x = 28 + col * 430;
+      const y = 92 + row * 148;
+      const line1 = c.blurb.slice(0, 58);
+      const line2 = c.blurb.length > 58 ? c.blurb.slice(58, 112) : "";
+      return `
     <g>
-      <rect x="${x}" y="${y}" width="414" height="132" rx="16" fill="#0b1324" stroke="#312e81"/>
-      <rect x="${x + 18}" y="${y + 16}" width="92" height="20" rx="6" fill="#1e1b4b"/>
-      <text x="${x + 28}" y="${y + 30}" fill="#a5b4fc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">CONFIDENTIAL</text>
-      <text x="${x + 18}" y="${y + 58}" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">${esc(c.code)} · ${esc(c.title)}</text>
-      <text x="${x + 18}" y="${y + 82}" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">${esc(c.blurb)}</text>
-      <text x="${x + 18}" y="${y + 108}" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">${esc(c.stack)}</text>
-      ${donut(x + 360, y + 72, 24, c.pct, "#6366f1")}
+      <rect x="${x}" y="${y}" width="414" height="136" rx="16" fill="#0b1324" stroke="${stroke}"/>
+      <rect x="${x + 18}" y="${y + 16}" width="${badge.length > 10 ? 108 : 92}" height="20" rx="6" fill="#1e1b4b"/>
+      <text x="${x + 28}" y="${y + 30}" fill="#a5b4fc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">${esc(badge)}</text>
+      <circle cx="${x + 392}" cy="${y + 26}" r="5" fill="#22c55e">
+        <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="${x + 18}" y="${y + 58}" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">${esc(c.code)} · ${esc(c.title)}</text>
+      <text x="${x + 18}" y="${y + 80}" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">${esc(line1)}</text>
+      <text x="${x + 18}" y="${y + 98}" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">${esc(line2)}</text>
+      <text x="${x + 18}" y="${y + 120}" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">${esc(c.stack)}</text>
+      ${donut(x + 360, y + 78, 24, c.pct, "#6366f1")}
     </g>`;
-  }).join("");
+    })
+    .join("");
 
+  const rows = Math.ceil(cards.length / 2);
+  const h = 92 + rows * 148 + 24;
   const inner = `
-  <text x="28" y="36" fill="#a78bfa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="2">RESTRICTED</text>
-  <text x="28" y="68" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">Private engineering</text>
-  <text x="620" y="64" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">source withheld</text>
-  ${cards}`;
-  return shell(900, 560, inner, "Private engineering portfolio cards");
+  <text x="28" y="34" fill="#60a5fa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="2">${esc(kicker)}</text>
+  <text x="28" y="64" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">${esc(title)}</text>
+  <text x="620" y="60" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">${esc(meta)}</text>
+  ${body}`;
+  return shell(900, h, inner, title);
+}
+
+function brightestSvg() {
+  return advancedGridSvg(BRIGHTEST_ADVANCED, {
+    kicker: "PROJECTS.LIST",
+    title: "Brightest stars",
+    meta: "highest technical depth",
+    stroke: "#1e293b",
+    badge: "ADVANCED",
+  });
+}
+
+function privateSvg() {
+  return advancedGridSvg(PRIVATE_CARDS, {
+    kicker: "RESTRICTED",
+    title: "Private engineering",
+    meta: "source withheld",
+    stroke: "#312e81",
+    badge: "CONFIDENTIAL",
+  });
 }
 
 function heroSvg(stats) {
@@ -518,17 +549,50 @@ function heroSvg(stats) {
 }
 
 function linkButtonSvg(label) {
+  // Compact chips — readable on desktop, less dominant on mobile profile width
   return shell(
-    160,
-    44,
-    `<rect x="1" y="1" width="158" height="42" rx="21" fill="#0b1324" stroke="#334155"/>
-     <text x="80" y="28" text-anchor="middle" fill="#93c5fd" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">${esc(label)}</text>`,
+    108,
+    32,
+    `<rect x="1" y="1" width="106" height="30" rx="15" fill="#0b1324" stroke="#334155"/>
+     <text x="54" y="21" text-anchor="middle" fill="#93c5fd" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="600">${esc(label)}</text>`,
     label,
   );
 }
 
-/** Highest-signal public repos for Brightest stars — 2×2 grid. */
-const BRIGHTEST = ["gearvo", "capsule", "rakan-portfolio", "riccodilios"];
+/**
+ * Most technically advanced systems for Brightest stars (not “public popularity”).
+ * Shown as confidentiality cards — no private repo links.
+ */
+const BRIGHTEST_ADVANCED = [
+  {
+    code: "HILM",
+    title: "AI Workspace OS",
+    blurb: "Dual Personal/Workspace OS with RLS, boundary enforcement, push, and production AI flows.",
+    stack: "React · Supabase · PWA · Netlify",
+    pct: 96,
+  },
+  {
+    code: "IGRC",
+    title: "Enterprise GRC",
+    blurb: "Monorepo GRC platform — OpenAPI contracts, Postgres, RBAC, AI assistant + RAG workflows.",
+    stack: "TS · Express · Drizzle · OpenAPI",
+    pct: 95,
+  },
+  {
+    code: "PABOS",
+    title: "Autonomous Biz OS",
+    blurb: "Multi-agent command center with approval queues, pgvector, and Postgres job workers.",
+    stack: "Next · pg-boss · AI SDK · Stripe",
+    pct: 93,
+  },
+  {
+    code: "RIVAL",
+    title: "Competitor Intel",
+    blurb: "Crawl + LLM report pipeline with dedicated scraper service and Convex-backed boards.",
+    stack: "Next · Convex · OpenRouter · Scraper",
+    pct: 92,
+  },
+];
 
 const data = await ghGraphql(QUERY, { login: LOGIN });
 const stats = aggregate(data.user);
@@ -571,14 +635,10 @@ writeFileSync(join(OUT, "galaxy.svg"), galaxySvg(stats));
 writeFileSync(join(OUT, "overview.svg"), overviewSvg(stats));
 writeFileSync(join(OUT, "languages.svg"), languagesSvg(stats));
 writeFileSync(join(OUT, "projects.svg"), projectsSvg(stats));
+writeFileSync(join(OUT, "brightest.svg"), brightestSvg());
 writeFileSync(join(OUT, "section-brightest.svg"), sectionTitle("PROJECTS.LIST", "Brightest stars"));
 writeFileSync(join(OUT, "section-private.svg"), sectionTitle("RESTRICTED", "Private engineering"));
 writeFileSync(join(OUT, "private.svg"), privateSvg());
-
-const brightest = BRIGHTEST.map((name) => stats.publicList.find((r) => r.name === name)).filter(Boolean);
-for (const r of brightest) {
-  writeFileSync(join(OUT, `project-${r.name}.svg`), projectCardSvg(r));
-}
 
 writeFileSync(
   join(OUT, "stats.json"),
