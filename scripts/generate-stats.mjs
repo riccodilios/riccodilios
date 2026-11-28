@@ -316,7 +316,7 @@ function galaxySvg(stats) {
     )
     .join("");
 
-  // All repos as visible bodies on the spiral (public named, private unnamed but clear)
+  // All repos as small labeled stars on the spiral (public + private names)
   const repos = [...stats.allRepos].sort((a, b) => b.commits - a.commits);
   const n = Math.max(repos.length, 1);
   const planets = repos
@@ -329,24 +329,22 @@ function galaxySvg(stats) {
       const radius = 48 + t * 168;
       const x = cx + Math.cos(angle) * radius;
       const y = cy + Math.sin(angle) * radius * flatten;
-      const body = r.isPrivate
-        ? 6.5 + Math.min(3.2, Math.sqrt(r.commits || 1) * 0.2)
-        : 7.5 + Math.min(3.5, Math.sqrt(r.commits || 1) * 0.28);
+      const body = 2.2 + Math.min(1.6, Math.sqrt(r.commits || 1) * 0.08);
       const color = r.primaryLanguage?.color || armColors[arm % armColors.length];
-      const bob = 1.8 + (i % 5) * 0.4;
+      const bob = 1.2 + (i % 5) * 0.35;
       const dur = 4 + (i % 7) * 0.5;
-      // Private = solid body + dashed halo (visible). Public = named label.
-      const label = r.isPrivate
-        ? `<circle cx="0" cy="0" r="${(body + 3).toFixed(1)}" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3 2.5"/>`
-        : `<text x="${(body + 10).toFixed(1)}" y="4" fill="#f8fafc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700">★ ${r.stargazerCount}  ${esc(r.name)}</text>`;
+      const labelX = body + 7;
+      // Keep labels readable: nudge left if near right edge
+      const flip = x > 820;
+      const tx = flip ? -(body + 7) : labelX;
+      const anchor = flip ? "end" : "start";
       return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
-        <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 ${(-bob).toFixed(1)}; ${(bob * 0.3).toFixed(1)} ${(bob * 0.35).toFixed(1)}; 0 0" dur="${dur.toFixed(1)}s" begin="${(i % 8) * 0.18}s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="${(body * 2.4).toFixed(1)}" fill="${color}" opacity="0.28" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="${body.toFixed(1)}" fill="${color}" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
-          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="${(4.2 + (i % 5) * 0.35).toFixed(1)}s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 ${(-bob).toFixed(1)}; ${(bob * 0.25).toFixed(1)} ${(bob * 0.3).toFixed(1)}; 0 0" dur="${dur.toFixed(1)}s" begin="${(i % 8) * 0.18}s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="${(body * 2.8).toFixed(1)}" fill="${color}" opacity="0.2" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="${body.toFixed(1)}" fill="${color}">
+          <animate attributeName="opacity" values="0.75;1;0.85;1;0.75" dur="${(3.6 + (i % 5) * 0.4).toFixed(1)}s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="${(-body * 0.28).toFixed(1)}" cy="${(-body * 0.25).toFixed(1)}" r="${Math.max(1, body * 0.24).toFixed(1)}" fill="#fff" opacity="0.45"/>
-        ${label}
+        <text x="${tx.toFixed(1)}" y="3.5" text-anchor="${anchor}" fill="#e2e8f0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10">★ ${r.stargazerCount}  ${esc(r.name)}</text>
       </g>`;
     })
     .join("");
@@ -365,7 +363,7 @@ function galaxySvg(stats) {
   <text x="36" y="42" fill="#60a5fa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="2">REPO GALAXY</text>
   <text x="36" y="78" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="700">@${esc(stats.login)}</text>
   <text x="36" y="108" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">${stats.stars} stars · ${stats.totalRepos} repositories</text>
-  <text x="36" y="132" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">${stats.publicRepos} named · ${stats.privateRepos} private bodies</text>
+  <text x="36" y="132" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Each star is a repository · ${stats.totalRepos} mapped</text>
 
   <text x="36" y="258" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.5">ARMS</text>
   ${armLegend}
