@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="72" viewBox="0 0 900 72" role="img" aria-label="Brightest stars">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05070f"/>
+      <stop offset="50%" stop-color="#0a1222"/>
+      <stop offset="100%" stop-color="#0c1020"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.65"/>
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="nebula" cx="70%" cy="45%" r="45%">
+      <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#312e81" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#05070f" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style><![CDATA[
+      .pulse { animation: pulse 2.8s ease-in-out infinite; }
+      @keyframes pulse { 0%,100%{opacity:.55} 50%{opacity:1} }
+      .spin { transform-origin: 610px 210px; animation: spin 48s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .float { animation: float 5s ease-in-out infinite; }
+      @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+      .draw { animation: draw 1.4s ease-out forwards; }
+      @keyframes draw { from { stroke-dashoffset: 220 } to { stroke-dashoffset: 0 } }
+    ]]></style>
+  </defs>
+  <rect width="900" height="72" rx="20" fill="url(#bg)"/>
+  <rect width="900" height="72" rx="20" fill="url(#nebula)"/>
+  <rect x="1.2" y="1.2" width="897.6" height="69.6" rx="18.5" fill="none" stroke="url(#stroke)" stroke-width="1.4"/>
+  <text x="28" y="30" fill="#60a5fa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="2">PROJECTS.LIST</text>
+     <text x="28" y="56" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700">Brightest stars</text>
+</svg>

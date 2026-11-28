@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-28T10:38:56.564Z",
+  "generatedAt": "2026-11-28T10:54:22.423Z",
   "login": "riccodilios",
   "publicRepos": 4,
   "privateRepos": 15,
   "totalRepos": 19,
-  "commits": 659,
+  "commits": 662,
   "stars": 0,
   "forks": 0,
-  "contributions": 898,
+  "contributions": 901,
   "languageCount": 9,
   "languages": [
     {
@@ -24,7 +24,7 @@
     },
     {
       "name": "JavaScript",
-      "pct": 2.8
+      "pct": 2.9
     },
     {
       "name": "CSS",
@@ -46,5 +46,11 @@
       "name": "Dockerfile",
       "pct": 0
     }
+  ],
+  "publicProjects": [
+    "rakan-portfolio",
+    "riccodilios",
+    "gearvo",
+    "capsule"
   ]
 }
