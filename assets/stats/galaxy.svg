@@ -948,156 +948,156 @@
       </circle>
   <g transform="translate(644.8 250.6)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -1.8; 0.5 0.6; 0 0" dur="4.0s" begin="0s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="18.3" fill="#3178c6" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="8.3" fill="#3178c6" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="4.2s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="22.4" fill="#3178c6" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="9.3" fill="#3178c6" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="4.2s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-2.3" cy="-2.1" r="1.8" fill="#fff" opacity="0.4"/>
-        <circle cx="0" cy="0" r="10.5" fill="none" stroke="#3178c6" stroke-width="1.2" stroke-opacity="0.85" stroke-dasharray="2.5 2"/>
+        <circle cx="-2.6" cy="-2.3" r="2.2" fill="#fff" opacity="0.45"/>
+        <circle cx="0" cy="0" r="12.3" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3 2.5"/>
       </g><g transform="translate(570.0 191.9)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -2.2; 0.7 0.8; 0 0" dur="4.5s" begin="0.18s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="15.4" fill="#3178c6" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="7.0" fill="#3178c6" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="4.5s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="19.5" fill="#3178c6" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="8.1" fill="#3178c6" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="4.5s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-2.0" cy="-1.8" r="1.5" fill="#fff" opacity="0.4"/>
-        <circle cx="0" cy="0" r="9.2" fill="none" stroke="#3178c6" stroke-width="1.2" stroke-opacity="0.85" stroke-dasharray="2.5 2"/>
+        <circle cx="-2.3" cy="-2.0" r="2.0" fill="#fff" opacity="0.45"/>
+        <circle cx="0" cy="0" r="11.1" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3 2.5"/>
       </g><g transform="translate(705.2 187.5)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -2.6; 0.8 0.9; 0 0" dur="5.0s" begin="0.36s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="15.4" fill="#3178c6" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="7.0" fill="#3178c6" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="4.9s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="19.5" fill="#3178c6" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="8.1" fill="#3178c6" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="4.9s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-2.0" cy="-1.7" r="1.5" fill="#fff" opacity="0.4"/>
-        <circle cx="0" cy="0" r="9.2" fill="none" stroke="#3178c6" stroke-width="1.2" stroke-opacity="0.85" stroke-dasharray="2.5 2"/>
+        <circle cx="-2.3" cy="-2.0" r="1.9" fill="#fff" opacity="0.45"/>
+        <circle cx="0" cy="0" r="11.1" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3 2.5"/>
       </g><g transform="translate(575.8 248.8)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -3.0; 0.9 1.0; 0 0" dur="5.5s" begin="0.54s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="15.0" fill="#3178c6" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="6.8" fill="#3178c6" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="5.3s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="19.1" fill="#3178c6" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="8.0" fill="#3178c6" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="5.3s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-1.9" cy="-1.7" r="1.5" fill="#fff" opacity="0.4"/>
-        <circle cx="0" cy="0" r="9.0" fill="none" stroke="#3178c6" stroke-width="1.2" stroke-opacity="0.85" stroke-dasharray="2.5 2"/>
+        <circle cx="-2.2" cy="-2.0" r="1.9" fill="#fff" opacity="0.45"/>
+        <circle cx="0" cy="0" r="11.0" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3 2.5"/>
       </g><g transform="translate(607.6 161.7)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -3.4; 1.0 1.2; 0 0" dur="6.0s" begin="0.72s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="19.1" fill="#3178c6" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="8.7" fill="#3178c6" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="5.6s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="22.9" fill="#3178c6" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="9.5" fill="#3178c6" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="5.6s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-2.4" cy="-2.2" r="1.9" fill="#fff" opacity="0.4"/>
-        <text x="17.7" y="4" fill="#f8fafc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">★ 0  gearvo</text>
+        <circle cx="-2.7" cy="-2.4" r="2.3" fill="#fff" opacity="0.45"/>
+        <text x="19.5" y="4" fill="#f8fafc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700">★ 0  gearvo</text>
       </g><g transform="translate(736.7 219.5)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -1.8; 0.5 0.6; 0 0" dur="6.5s" begin="0.8999999999999999s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="14.8" fill="#3178c6" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="6.7" fill="#3178c6" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="4.2s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="18.9" fill="#3178c6" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="7.9" fill="#3178c6" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="4.2s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-1.9" cy="-1.7" r="1.5" fill="#fff" opacity="0.4"/>
-        <circle cx="0" cy="0" r="8.9" fill="none" stroke="#3178c6" stroke-width="1.2" stroke-opacity="0.85" stroke-dasharray="2.5 2"/>
+        <circle cx="-2.2" cy="-2.0" r="1.9" fill="#fff" opacity="0.45"/>
+        <circle cx="0" cy="0" r="10.9" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3 2.5"/>
       </g><g transform="translate(521.9 215.3)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -2.2; 0.7 0.8; 0 0" dur="7.0s" begin="1.08s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="14.6" fill="#3178c6" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="6.6" fill="#3178c6" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="4.5s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="18.7" fill="#3178c6" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="7.8" fill="#3178c6" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="4.5s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-1.9" cy="-1.7" r="1.5" fill="#fff" opacity="0.4"/>
-        <circle cx="0" cy="0" r="8.8" fill="none" stroke="#3178c6" stroke-width="1.2" stroke-opacity="0.85" stroke-dasharray="2.5 2"/>
+        <circle cx="-2.2" cy="-2.0" r="1.9" fill="#fff" opacity="0.45"/>
+        <circle cx="0" cy="0" r="10.8" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3 2.5"/>
       </g><g transform="translate(690.2 154.1)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -2.6; 0.8 0.9; 0 0" dur="4.0s" begin="1.26s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="14.5" fill="#3178c6" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="6.6" fill="#3178c6" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="4.9s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="18.6" fill="#3178c6" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="7.7" fill="#3178c6" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="4.9s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-1.8" cy="-1.6" r="1.4" fill="#fff" opacity="0.4"/>
-        <circle cx="0" cy="0" r="8.8" fill="none" stroke="#3178c6" stroke-width="1.2" stroke-opacity="0.85" stroke-dasharray="2.5 2"/>
+        <circle cx="-2.2" cy="-1.9" r="1.9" fill="#fff" opacity="0.45"/>
+        <circle cx="0" cy="0" r="10.7" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3 2.5"/>
       </g><g transform="translate(707.9 260.5)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -3.0; 0.9 1.0; 0 0" dur="4.5s" begin="0s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="14.3" fill="#3178c6" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="6.5" fill="#3178c6" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="5.3s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="18.4" fill="#3178c6" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="7.7" fill="#3178c6" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="5.3s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-1.8" cy="-1.6" r="1.4" fill="#fff" opacity="0.4"/>
-        <circle cx="0" cy="0" r="8.7" fill="none" stroke="#3178c6" stroke-width="1.2" stroke-opacity="0.85" stroke-dasharray="2.5 2"/>
+        <circle cx="-2.1" cy="-1.9" r="1.8" fill="#fff" opacity="0.45"/>
+        <circle cx="0" cy="0" r="10.7" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3 2.5"/>
       </g><g transform="translate(532.7 164.3)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -3.4; 1.0 1.2; 0 0" dur="5.0s" begin="0.18s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="17.3" fill="#3178c6" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="7.8" fill="#3178c6" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="5.6s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="21.0" fill="#3178c6" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="8.8" fill="#3178c6" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="5.6s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-2.2" cy="-2.0" r="1.7" fill="#fff" opacity="0.4"/>
-        <text x="16.8" y="4" fill="#f8fafc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">★ 0  capsule</text>
+        <circle cx="-2.5" cy="-2.2" r="2.1" fill="#fff" opacity="0.45"/>
+        <text x="18.8" y="4" fill="#f8fafc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700">★ 0  capsule</text>
       </g><g transform="translate(769.8 184.5)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -1.8; 0.5 0.6; 0 0" dur="5.5s" begin="0.36s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="16.7" fill="#3178c6" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="7.6" fill="#3178c6" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="4.2s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="20.4" fill="#3178c6" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="8.5" fill="#3178c6" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="4.2s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-2.1" cy="-1.9" r="1.7" fill="#fff" opacity="0.4"/>
-        <text x="16.6" y="4" fill="#f8fafc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">★ 0  rakan-portfolio</text>
+        <circle cx="-2.4" cy="-2.1" r="2.0" fill="#fff" opacity="0.45"/>
+        <text x="18.5" y="4" fill="#f8fafc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700">★ 0  rakan-portfolio</text>
       </g><g transform="translate(617.6 281.2)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -2.2; 0.7 0.8; 0 0" dur="6.0s" begin="0.54s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="16.3" fill="#f1e05a" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="7.4" fill="#f1e05a" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="4.5s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="20.1" fill="#f1e05a" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="8.4" fill="#f1e05a" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="4.5s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-2.1" cy="-1.9" r="1.6" fill="#fff" opacity="0.4"/>
-        <text x="16.4" y="4" fill="#f8fafc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">★ 0  riccodilios</text>
+        <circle cx="-2.3" cy="-2.1" r="2.0" fill="#fff" opacity="0.45"/>
+        <text x="18.4" y="4" fill="#f8fafc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700">★ 0  riccodilios</text>
       </g><g transform="translate(622.3 127.9)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -2.6; 0.8 0.9; 0 0" dur="6.5s" begin="0.72s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="12.8" fill="#f1e05a" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="5.8" fill="#f1e05a" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="4.9s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="17.0" fill="#f1e05a" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="7.1" fill="#f1e05a" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="4.9s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-1.6" cy="-1.5" r="1.3" fill="#fff" opacity="0.4"/>
-        <circle cx="0" cy="0" r="8.0" fill="none" stroke="#f1e05a" stroke-width="1.2" stroke-opacity="0.85" stroke-dasharray="2.5 2"/>
+        <circle cx="-2.0" cy="-1.8" r="1.7" fill="#fff" opacity="0.45"/>
+        <circle cx="0" cy="0" r="10.1" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3 2.5"/>
       </g><g transform="translate(785.6 243.1)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -3.0; 0.9 1.0; 0 0" dur="7.0s" begin="0.8999999999999999s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="12.5" fill="#3572A5" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="5.7" fill="#3572A5" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="5.3s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="16.7" fill="#3572A5" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="6.9" fill="#3572A5" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="5.3s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-1.6" cy="-1.4" r="1.3" fill="#fff" opacity="0.4"/>
-        <circle cx="0" cy="0" r="7.9" fill="none" stroke="#3572A5" stroke-width="1.2" stroke-opacity="0.85" stroke-dasharray="2.5 2"/>
+        <circle cx="-1.9" cy="-1.7" r="1.7" fill="#fff" opacity="0.45"/>
+        <circle cx="0" cy="0" r="9.9" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3 2.5"/>
       </g><g transform="translate(512.1 259.0)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -3.4; 1.0 1.2; 0 0" dur="4.0s" begin="1.08s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="12.4" fill="#3178c6" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="5.6" fill="#3178c6" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="5.6s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="16.6" fill="#3178c6" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="6.9" fill="#3178c6" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="5.6s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-1.6" cy="-1.4" r="1.2" fill="#fff" opacity="0.4"/>
-        <circle cx="0" cy="0" r="7.8" fill="none" stroke="#3178c6" stroke-width="1.2" stroke-opacity="0.85" stroke-dasharray="2.5 2"/>
+        <circle cx="-1.9" cy="-1.7" r="1.7" fill="#fff" opacity="0.45"/>
+        <circle cx="0" cy="0" r="9.9" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3 2.5"/>
       </g><g transform="translate(749.9 136.5)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -1.8; 0.5 0.6; 0 0" dur="4.5s" begin="1.26s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="12.3" fill="#3572A5" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="5.6" fill="#3572A5" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="4.2s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="16.4" fill="#3572A5" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="6.8" fill="#3572A5" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="4.2s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-1.6" cy="-1.4" r="1.2" fill="#fff" opacity="0.4"/>
-        <circle cx="0" cy="0" r="7.8" fill="none" stroke="#3572A5" stroke-width="1.2" stroke-opacity="0.85" stroke-dasharray="2.5 2"/>
+        <circle cx="-1.9" cy="-1.7" r="1.6" fill="#fff" opacity="0.45"/>
+        <circle cx="0" cy="0" r="9.8" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3 2.5"/>
       </g><g transform="translate(707.4 296.2)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -2.2; 0.7 0.8; 0 0" dur="5.0s" begin="0s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="11.9" fill="#818cf8" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="5.4" fill="#818cf8" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="4.5s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="16.1" fill="#818cf8" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="6.7" fill="#818cf8" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="4.5s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-1.5" cy="-1.4" r="1.2" fill="#fff" opacity="0.4"/>
-        <circle cx="0" cy="0" r="7.6" fill="none" stroke="#818cf8" stroke-width="1.2" stroke-opacity="0.85" stroke-dasharray="2.5 2"/>
+        <circle cx="-1.9" cy="-1.7" r="1.6" fill="#fff" opacity="0.45"/>
+        <circle cx="0" cy="0" r="9.7" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3 2.5"/>
       </g><g transform="translate(462.6 197.2)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -2.6; 0.8 0.9; 0 0" dur="5.5s" begin="0.18s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="11.9" fill="#38bdf8" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="5.4" fill="#38bdf8" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="4.9s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="16.1" fill="#38bdf8" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="6.7" fill="#38bdf8" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="4.9s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-1.5" cy="-1.4" r="1.2" fill="#fff" opacity="0.4"/>
-        <circle cx="0" cy="0" r="7.6" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.85" stroke-dasharray="2.5 2"/>
+        <circle cx="-1.9" cy="-1.7" r="1.6" fill="#fff" opacity="0.45"/>
+        <circle cx="0" cy="0" r="9.7" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3 2.5"/>
       </g><g transform="translate(837.3 195.9)">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 -3.0; 0.9 1.0; 0 0" dur="6.0s" begin="0.36s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="11.9" fill="#3b82f6" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="5.4" fill="#3b82f6" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="5.3s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="16.1" fill="#3b82f6" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="6.7" fill="#3b82f6" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="5.3s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="-1.5" cy="-1.4" r="1.2" fill="#fff" opacity="0.4"/>
-        <circle cx="0" cy="0" r="7.6" fill="none" stroke="#3b82f6" stroke-width="1.2" stroke-opacity="0.85" stroke-dasharray="2.5 2"/>
+        <circle cx="-1.9" cy="-1.7" r="1.6" fill="#fff" opacity="0.45"/>
+        <circle cx="0" cy="0" r="9.7" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3 2.5"/>
       </g>
 
   <circle cx="640" cy="210" r="13" fill="#bfdbfe" filter="url(#glow)" opacity="0.95">

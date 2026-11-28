@@ -330,21 +330,22 @@ function galaxySvg(stats) {
       const x = cx + Math.cos(angle) * radius;
       const y = cy + Math.sin(angle) * radius * flatten;
       const body = r.isPrivate
-        ? 5.2 + Math.min(3.5, Math.sqrt(r.commits || 1) * 0.22)
-        : 6.5 + Math.min(4, Math.sqrt(r.commits || 1) * 0.3);
+        ? 6.5 + Math.min(3.2, Math.sqrt(r.commits || 1) * 0.2)
+        : 7.5 + Math.min(3.5, Math.sqrt(r.commits || 1) * 0.28);
       const color = r.primaryLanguage?.color || armColors[arm % armColors.length];
       const bob = 1.8 + (i % 5) * 0.4;
       const dur = 4 + (i % 7) * 0.5;
+      // Private = solid body + dashed halo (visible). Public = named label.
       const label = r.isPrivate
-        ? `<circle cx="0" cy="0" r="${(body + 2.2).toFixed(1)}" fill="none" stroke="${color}" stroke-width="1.2" stroke-opacity="0.85" stroke-dasharray="2.5 2"/>`
-        : `<text x="${(body + 9).toFixed(1)}" y="4" fill="#f8fafc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">★ ${r.stargazerCount}  ${esc(r.name)}</text>`;
+        ? `<circle cx="0" cy="0" r="${(body + 3).toFixed(1)}" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3 2.5"/>`
+        : `<text x="${(body + 10).toFixed(1)}" y="4" fill="#f8fafc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700">★ ${r.stargazerCount}  ${esc(r.name)}</text>`;
       return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
         <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0; 0 ${(-bob).toFixed(1)}; ${(bob * 0.3).toFixed(1)} ${(bob * 0.35).toFixed(1)}; 0 0" dur="${dur.toFixed(1)}s" begin="${(i % 8) * 0.18}s" repeatCount="indefinite"/>
-        <circle cx="0" cy="0" r="${(body * 2.2).toFixed(1)}" fill="${color}" opacity="0.22" filter="url(#glow)"/>
-        <circle cx="0" cy="0" r="${body.toFixed(1)}" fill="${color}" stroke="#e2e8f0" stroke-width="0.9" stroke-opacity="0.35">
-          <animate attributeName="opacity" values="0.85;1;0.9;1;0.85" dur="${(4.2 + (i % 5) * 0.35).toFixed(1)}s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="${(body * 2.4).toFixed(1)}" fill="${color}" opacity="0.28" filter="url(#glow)"/>
+        <circle cx="0" cy="0" r="${body.toFixed(1)}" fill="${color}" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.55">
+          <animate attributeName="opacity" values="0.88;1;0.92;1;0.88" dur="${(4.2 + (i % 5) * 0.35).toFixed(1)}s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="${(-body * 0.28).toFixed(1)}" cy="${(-body * 0.25).toFixed(1)}" r="${Math.max(0.9, body * 0.22).toFixed(1)}" fill="#fff" opacity="0.4"/>
+        <circle cx="${(-body * 0.28).toFixed(1)}" cy="${(-body * 0.25).toFixed(1)}" r="${Math.max(1, body * 0.24).toFixed(1)}" fill="#fff" opacity="0.45"/>
         ${label}
       </g>`;
     })
