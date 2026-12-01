@@ -55,6 +55,7 @@ const GALAXY_LABELS = {
 
 /** Public project blurbs — only used for public repos. */
 const PUBLIC_BLURBS = {
+  mabdaa: "Multi-model AI platform — chat workspace, OpenAI-compatible API, inference gateway.",
   gearvo: "Multi-tenant automotive business OS — CRM, inventory, repairs, payments.",
   capsule: "Medication adherence PWA — schedules, reminders, bilingual EN/AR.",
   "rakan-portfolio": "Personal engineering portfolio and product showcase.",
@@ -456,9 +457,9 @@ function donut(cx, cy, r, pct, color) {
 }
 
 function projectsSvg(stats) {
+  // Public OSS cards only — profile repo stays off this grid.
   const pubs = stats.publicList
     .filter((r) => r.name !== "riccodilios")
-    .concat(stats.publicList.filter((r) => r.name === "riccodilios"))
     .slice(0, 4);
 
   const cards = pubs
@@ -489,11 +490,11 @@ function projectsSvg(stats) {
     .join("");
 
   const inner = `
-  <text x="28" y="36" fill="#60a5fa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="2">PROJECTS.LIST</text>
-  <text x="28" y="68" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">Brightest stars</text>
+  <text x="28" y="36" fill="#60a5fa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="2">OPEN.SOURCE</text>
+  <text x="28" y="68" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">Public projects</text>
   <text x="720" y="64" fill="#64748b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">${pubs.length} projects</text>
   ${cards}`;
-  return shell(900, 450, inner, "Brightest stars project cards");
+  return shell(900, 450, inner, "Public open source project cards");
 }
 
 function wrapBlurb(text, max = 46) {
@@ -572,10 +573,10 @@ function privateSvg() {
 
 function heroSvg(stats) {
   const inner = `
-  <text x="450" y="88" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="700">Ricco</text>
+  <text x="450" y="88" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="700">Rakan</text>
   <text x="450" y="128" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18">Full Stack Product Engineer</text>
   <text x="450" y="160" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">${stats.totalRepos} systems · ${stats.commits} commits · ${stats.contributions} contributions</text>`;
-  return shell(900, 200, inner, "Ricco hero");
+  return shell(900, 200, inner, "Rakan hero");
 }
 
 function linkButtonSvg(label) {
